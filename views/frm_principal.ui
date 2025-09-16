@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget"/>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuAdd_Compras">
+    <property name="title">
+     <string>Cadastros</string>
+    </property>
+    <addaction name="btnChamaFormAdd"/>
+    <addaction name="btnMenuCadClientes"/>
+    <addaction name="btnMenuCadCredor"/>
+    <addaction name="btnMenuCadCentroCusto"/>
+    <addaction name="btnMenuCadClassificacao"/>
+   </widget>
+   <widget class="QMenu" name="menuNota_de_d_bito">
+    <property name="title">
+     <string>Nota de débito</string>
+    </property>
+    <addaction name="btnCriar"/>
+    <addaction name="actionNotas_criadas"/>
+   </widget>
+   <widget class="QMenu" name="menuFatura">
+    <property name="title">
+     <string>Fatura</string>
+    </property>
+    <addaction name="btnMenuLancamentos"/>
+   </widget>
+   <addaction name="menuAdd_Compras"/>
+   <addaction name="menuNota_de_d_bito"/>
+   <addaction name="menuFatura"/>
+  </widget>
+  <action name="btnChamaFormAdd">
+   <property name="icon">
+    <iconset>
+     <normaloff>icones/cash_1538271.png</normaloff>icones/cash_1538271.png</iconset>
+   </property>
+   <property name="text">
+    <string>Compras com cartão</string>
+   </property>
+  </action>
+  <action name="btnAddCliente">
+   <property name="icon">
+    <iconset>
+     <normaloff>icones/businessman_998372.png</normaloff>icones/businessman_998372.png</iconset>
+   </property>
+   <property name="text">
+    <string>Cadastro de Cliente</string>
+   </property>
+  </action>
+  <action name="btnCriarNota">
+   <property name="icon">
+    <iconset>
+     <normaloff>icones/file_419209.png</normaloff>icones/file_419209.png</iconset>
+   </property>
+   <property name="text">
+    <string>Criar Nota</string>
+   </property>
+  </action>
+  <action name="btnMenuCadClientes">
+   <property name="icon">
+    <iconset>
+     <normaloff>icones/businessman_998372.png</normaloff>icones/businessman_998372.png</iconset>
+   </property>
+   <property name="text">
+    <string>Clientes</string>
+   </property>
+  </action>
+  <action name="btnMenuCadCredor">
+   <property name="icon">
+    <iconset>
+     <normaloff>icones/businessman_998372.png</normaloff>icones/businessman_998372.png</iconset>
+   </property>
+   <property name="text">
+    <string>Credor</string>
+   </property>
+  </action>
+  <action name="btnMenuCadCentroCusto">
+   <property name="icon">
+    <iconset>
+     <normaloff>icones/oil_8084515.png</normaloff>icones/oil_8084515.png</iconset>
+   </property>
+   <property name="text">
+    <string>Centro de custo</string>
+   </property>
+  </action>
+  <action name="btnMenuCadClassificacao">
+   <property name="icon">
+    <iconset>
+     <normaloff>icones/document_4371440.png</normaloff>icones/document_4371440.png</iconset>
+   </property>
+   <property name="text">
+    <string>Classificação</string>
+   </property>
+  </action>
+  <action name="btnCriar">
+   <property name="icon">
+    <iconset>
+     <normaloff>icones/file_419209.png</normaloff>icones/file_419209.png</iconset>
+   </property>
+   <property name="text">
+    <string>Criar nota</string>
+   </property>
+  </action>
+  <action name="actionNotas_criadas">
+   <property name="icon">
+    <iconset>
+     <normaloff>icones/file_419209.png</normaloff>icones/file_419209.png</iconset>
+   </property>
+   <property name="text">
+    <string>Notas criadas</string>
+   </property>
+  </action>
+  <action name="btnMenuLancamentos">
+   <property name="icon">
+    <iconset>
+     <normaloff>icones/document_4371440.png</normaloff>icones/document_4371440.png</iconset>
+   </property>
+   <property name="text">
+    <string>Lançamentos</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
