@@ -43,6 +43,7 @@ def frm_lancar_ar():
    
 def salvar_parcelas():
     try:
+        documento = frm_lancar_ars.txtDocumento.text()
         valor = float(frm_lancar_ars.txtValor.text())
         parcelas = int(frm_lancar_ars.txtParcelas.text())
         credor = frm_lancar_ars.comboBox.currentText()
@@ -54,7 +55,7 @@ def salvar_parcelas():
             vencimento = data_da_compra.strftime("%d/%m/%Y")
             valor_parcela = valor / parcelas
             frm_lancar_ars.txtValorParcela.setText(f"{valor_parcela:.2f}")  # This will print the value entered in the txtValor field
-            criar(data.strftime("%d/%m/%Y"), vencimento, credor, f"{i}/{parcelas}", valor_parcela, classificacao, centro_de_custo, banco)  
+            criar(data.strftime("%d/%m/%Y"), vencimento, credor, documento, f"{i}/{parcelas}", valor_parcela, classificacao, centro_de_custo, banco)  
         
         frm_lancar_ars.txtValor.clear()
         frm_lancar_ars.txtParcelas.clear()
@@ -62,6 +63,7 @@ def salvar_parcelas():
         # frm_lancar_ars.cmbClassificacao.clear()
         # frm_lancar_ars.cmbCentroCusto.clear()
         frm_lancar_ars.txtValorParcela.clear()
+        frm_lancar_ars.txtDocumento.clear()
 
         listar_lancamentos(frm_listar_lancamentos)
         frm_listar_lancamentos.lblValor.setText(f"R$ {somar_valores():.2f}")
@@ -76,13 +78,13 @@ def listar_lancamentos(fomulario):
     frm_listar_lancamentos.txtPesquisaAno.addItems(anos)
     frm_listar_lancamentos.lblValor.setText(f"R$ {valores:.2f}")
     fomulario.tabelaLancamentos.setRowCount(len(dados))
-    fomulario.tabelaLancamentos.setColumnCount(9)
+    fomulario.tabelaLancamentos.setColumnCount(10)
 
     for linha in range(len(dados)):
-        for coluna in range(0, 9):
+        for coluna in range(0, 10):
             fomulario.tabelaLancamentos.setItem(linha, coluna, QtWidgets.QTableWidgetItem(str(dados[linha][coluna])))
         
-    fomulario.tabelaLancamentos.setHorizontalHeaderLabels(['ID', 'Data do Lançamento', 'Data do Vencimento', 'Credor', 'Parcelas', 'Valor', 'Classificação', 'Centro de Custo', 'Banco'])
+    fomulario.tabelaLancamentos.setHorizontalHeaderLabels(['ID', 'Data do Lançamento', 'Data do Vencimento', 'Credor', 'Documento', 'Parcelas', 'Valor', 'Classificação', 'Centro de Custo', 'Banco'])
     fomulario.tabelaLancamentos.resizeColumnsToContents()
     fomulario.tabelaLancamentos.resizeRowsToContents()
     fomulario.tabelaLancamentos.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
@@ -101,13 +103,13 @@ def listar_lancamentos_nome(fomulario):
         frm_listar_lancamentos.txtPesquisaAno.addItems(anos)
         frm_listar_lancamentos.lblValor.setText(f"R$ {valores:.2f}")
         fomulario.tabelaLancamentos.setRowCount(len(dados))
-        fomulario.tabelaLancamentos.setColumnCount(9)
+        fomulario.tabelaLancamentos.setColumnCount(10)
 
         for linha in range(len(dados)):
-            for coluna in range(0, 9):
+            for coluna in range(0, 10):
                 fomulario.tabelaLancamentos.setItem(linha, coluna, QtWidgets.QTableWidgetItem(str(dados[linha][coluna])))
             
-        fomulario.tabelaLancamentos.setHorizontalHeaderLabels(['ID', 'Data do Lançamento', 'Data do Vencimento', 'Credor', 'Parcelas', 'Valor', 'Classificação', 'Centro de Custo', 'Banco'])
+        fomulario.tabelaLancamentos.setHorizontalHeaderLabels(['ID', 'Data do Lançamento', 'Data do Vencimento', 'Credor', 'Documento', 'Parcelas', 'Valor', 'Classificação', 'Centro de Custo', 'Banco'])
         fomulario.tabelaLancamentos.resizeColumnsToContents()
         fomulario.tabelaLancamentos.resizeRowsToContents()
         fomulario.tabelaLancamentos.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
@@ -224,7 +226,7 @@ def gerar_planilha():
             msg_warning("Nenhum dado encontrado para o mês e ano selecionados.")
             return
         
-        df = pd.DataFrame(dados, columns=['ID', 'DATA_DA_COMPRA', 'DATA_DO_VENCIMENTO', 'CREDOR', 'PARCELAS', 'VALOR', 'CLASSIFICACAO', 'CENTRO_DE_CUSTO', 'BANCO'])
+        df = pd.DataFrame(dados, columns=['ID', 'DATA_DA_COMPRA', 'DATA_DO_VENCIMENTO', 'CREDOR', 'DOCUMENTO', 'PARCELAS', 'VALOR', 'CLASSIFICACAO', 'CENTRO_DE_CUSTO', 'BANCO'])
         
         caminho = QFileDialog.getSaveFileName(
             None, 
@@ -251,13 +253,13 @@ def consultar_lancamento_mes_ano():
         
         frm_listar_lancamentos.txtPesquisaAno.addItems(anos)
         frm_listar_lancamentos.tabelaLancamentos.setRowCount(len(dados))
-        frm_listar_lancamentos.tabelaLancamentos.setColumnCount(9)
+        frm_listar_lancamentos.tabelaLancamentos.setColumnCount(10)
 
         for linha in range(len(dados)):
-            for coluna in range(0, 9):
+            for coluna in range(0, 10):
                 frm_listar_lancamentos.tabelaLancamentos.setItem(linha, coluna, QtWidgets.QTableWidgetItem(str(dados[linha][coluna])))
             
-        frm_listar_lancamentos.tabelaLancamentos.setHorizontalHeaderLabels(['ID', 'Data do Lançamento', 'Data do Vencimento', 'Credor', 'Parcelas', 'Valor', 'Classificação', 'Centro de Custo', 'Banco'])
+        frm_listar_lancamentos.tabelaLancamentos.setHorizontalHeaderLabels(['ID', 'Data do Lançamento', 'Data do Vencimento', 'Credor', 'Documento', 'Parcelas', 'Valor', 'Classificação', 'Centro de Custo', 'Banco'])
         frm_listar_lancamentos.tabelaLancamentos.resizeColumnsToContents()
         frm_listar_lancamentos.tabelaLancamentos.resizeRowsToContents()
         frm_listar_lancamentos.tabelaLancamentos.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
@@ -276,14 +278,16 @@ def carregar_dados_listagem():
         data_lancamento = frm_listar_lancamentos.tabelaLancamentos.item(row, 1).text()
         data_vencimento = frm_listar_lancamentos.tabelaLancamentos.item(row, 2).text()
         credor = frm_listar_lancamentos.tabelaLancamentos.item(row, 3).text()
-        parcelas = frm_listar_lancamentos.tabelaLancamentos.item(row, 4).text()
-        valor = frm_listar_lancamentos.tabelaLancamentos.item(row, 5).text()
-        classificacao = frm_listar_lancamentos.tabelaLancamentos.item(row, 6).text()
-        centro_custo = frm_listar_lancamentos.tabelaLancamentos.item(row, 7).text()
-        banco = frm_listar_lancamentos.tabelaLancamentos.item(row, 8).text()
+        documento = frm_listar_lancamentos.tabelaLancamentos.item(row, 4).text()
+        parcelas = frm_listar_lancamentos.tabelaLancamentos.item(row, 5).text()
+        valor = frm_listar_lancamentos.tabelaLancamentos.item(row, 6).text()
+        classificacao = frm_listar_lancamentos.tabelaLancamentos.item(row, 7).text()
+        centro_custo = frm_listar_lancamentos.tabelaLancamentos.item(row, 8).text()
+        banco = frm_listar_lancamentos.tabelaLancamentos.item(row, 9).text()
 
         frm_editar_lancamentos.txtCodigo.setText(id)
         frm_editar_lancamentos.txtValorParcela.setText(valor)
+        frm_editar_lancamentos.txtDocumento.setText(documento)
         frm_editar_lancamentos.txtParcelas.setText(parcelas)
         frm_editar_lancamentos.txtBanco.setText(banco)
         frm_editar_lancamentos.txtCredor.setText(credor)
@@ -302,12 +306,13 @@ def salvar_dados_fatura():
         valor_parcela = frm_editar_lancamentos.txtValorParcela.text()
         banco = frm_editar_lancamentos.txtBanco.text()
         credor = frm_editar_lancamentos.txtCredor.text()
+        documento = frm_editar_lancamentos.txtDocumento.text()
         classificacao = frm_editar_lancamentos.txtClassificacao.text()
         centro_de_custo = frm_editar_lancamentos.txtCentro.text()
         if not data_vencimento or not parcela or not valor_parcela or not banco or not credor or not classificacao or not centro_de_custo:
             msg_warning("Todos os campos devem ser preenchidos.")
             return
-        criar_fatura(data_vencimento, parcela, valor_parcela, banco, credor, classificacao, centro_de_custo)
+        criar_fatura(data_vencimento, documento, parcela, valor_parcela, banco, credor, classificacao, centro_de_custo)
         msg_info("Dados da fatura salvos com sucesso!")
         deletar_dados_compras(id)
         listar_lancamentos(frm_listar_lancamentos)
@@ -447,10 +452,10 @@ def open_form_listar_fatura():
     frm_listar_fatura.show()
     dados = selecionar_fatura()
     frm_listar_fatura.tabelaLancamentosFatura.setRowCount(len(dados))
-    frm_listar_fatura.tabelaLancamentosFatura.setColumnCount(8)
+    frm_listar_fatura.tabelaLancamentosFatura.setColumnCount(9)
 
     for linha in range(len(dados)):
-        for coluna in range(0, 8):
+        for coluna in range(0, 9):
             frm_listar_fatura.tabelaLancamentosFatura.setItem(linha, coluna, QtWidgets.QTableWidgetItem(str(dados[linha][coluna])))
         
     frm_listar_fatura.tabelaLancamentosFatura.setHorizontalHeaderLabels(['ID', 'Data do Vencimento', 'Parcela', 'Valor da Parcela', 'Banco', 'Credor', 'Classificação', 'Centro de Custo'])
@@ -492,15 +497,15 @@ def salvar_dados_fatura_excell():
 
 
 app = QtWidgets.QApplication([])
-frm_listar_lancamentos = uic.loadUi("listar_lancamentos.ui")
-frm_lancar_ars = uic.loadUi("frm_lancar_ars.ui")
-frm_add_credor = uic.loadUi("frm_add_credor.ui")
-frm_classificacao = uic.loadUi("frm_add_classificacao.ui")
-frm_centro_custo = uic.loadUi("frm_add_centro.ui")
-frm_editar_lancamentos = uic.loadUi("frm_editar_lancamento.ui")
-frm_pricipal = uic.loadUi("frm_principal.ui")
-frm_nota_debito = uic.loadUi("frm_nota_debito.ui")
-frm_listar_fatura = uic.loadUi("frm_lista_fatura.ui")
+frm_listar_lancamentos = uic.loadUi("views/listar_lancamentos.ui")
+frm_lancar_ars = uic.loadUi("views/frm_lancar_ars.ui")
+frm_add_credor = uic.loadUi("views/frm_add_credor.ui")
+frm_classificacao = uic.loadUi("views/frm_add_classificacao.ui")
+frm_centro_custo = uic.loadUi("views/frm_add_centro.ui")
+frm_editar_lancamentos = uic.loadUi("views/frm_editar_lancamento.ui")
+frm_pricipal = uic.loadUi("views/frm_principal.ui")
+frm_nota_debito = uic.loadUi("views/frm_nota_debito.ui")
+frm_listar_fatura = uic.loadUi("views/frm_lista_fatura.ui")
 # frm_listar_lancamentos.show()
 frm_pricipal.showMaximized()
 

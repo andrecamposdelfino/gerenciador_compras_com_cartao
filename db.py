@@ -19,11 +19,11 @@ def create_table():
     ''')
     connection.commit()
 
-def criar(data_do_lancamento, data_do_vencimento, credor, parcelas, valor, classificacao, centro_de_custo, banco):
+def criar(data_do_lancamento, data_do_vencimento, credor, documento, parcelas, valor, classificacao, centro_de_custo, banco):
     cursor.execute('''
-    INSERT INTO compras (data_do_lancamento, data_do_vencimento, CREDOR, PARCELAS, VALOR, CLASSIFICACAO, CENTRO_DE_CUSTO, BANCO)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    ''', (data_do_lancamento, data_do_vencimento, credor, parcelas, valor, classificacao, centro_de_custo, banco))
+    INSERT INTO compras (data_do_lancamento, data_do_vencimento, CREDOR, DOCUMENTO, PARCELAS, VALOR, CLASSIFICACAO, CENTRO_DE_CUSTO, BANCO)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ''', (data_do_lancamento, data_do_vencimento, credor, documento, parcelas, valor, classificacao, centro_de_custo, banco))
     connection.commit()
 
 def somar_valores():
@@ -91,11 +91,11 @@ def listar_centro_de_custo():
     dados = cursor.fetchall()
     return dados
 
-def criar_fatura(data_vencimento, parcela, valor_parcela, banco, credor, classificacao, centro_de_custo):
+def criar_fatura(data_vencimento, documento,parcela, valor_parcela, banco, credor, classificacao, centro_de_custo):
     cursor.execute('''
-    INSERT INTO fatura (data_vencimento, parcela, valor_parcela, banco, credor, classificacao, centro_de_custo)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
-    ''', (data_vencimento, parcela, valor_parcela, banco, credor, classificacao, centro_de_custo))
+    INSERT INTO fatura (data_vencimento, documento, parcela, valor_parcela, banco, credor, classificacao, centro_de_custo)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ''', (data_vencimento, documento, parcela, valor_parcela, banco, credor, classificacao, centro_de_custo))
     connection.commit()
 
 def selecionar_fatura():

@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1075</width>
+    <width>1055</width>
     <height>585</height>
    </rect>
   </property>
@@ -19,7 +19,7 @@
      <rect>
       <x>10</x>
       <y>60</y>
-      <width>871</width>
+      <width>1031</width>
       <height>71</height>
      </rect>
     </property>
@@ -31,7 +31,7 @@
       <rect>
        <x>10</x>
        <y>10</y>
-       <width>851</width>
+       <width>1011</width>
        <height>51</height>
       </rect>
      </property>
@@ -171,6 +171,26 @@
         <normaloff>icones/magnifying-glass_2703414.png</normaloff>icones/magnifying-glass_2703414.png</iconset>
       </property>
      </widget>
+     <widget class="QPushButton" name="btnResetarConsulta">
+      <property name="geometry">
+       <rect>
+        <x>870</x>
+        <y>20</y>
+        <width>131</width>
+        <height>23</height>
+       </rect>
+      </property>
+      <property name="cursor">
+       <cursorShape>PointingHandCursor</cursorShape>
+      </property>
+      <property name="text">
+       <string>Resetar consulta</string>
+      </property>
+      <property name="icon">
+       <iconset>
+        <normaloff>icones/reset_5578851.png</normaloff>icones/reset_5578851.png</iconset>
+      </property>
+     </widget>
     </widget>
    </widget>
    <widget class="QGroupBox" name="groupBox_4">
@@ -212,6 +232,11 @@
      <column>
       <property name="text">
        <string>Credor</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Documento</string>
       </property>
      </column>
      <column>
@@ -372,34 +397,14 @@
       <normaloff>icones/xls_9560649.png</normaloff>icones/xls_9560649.png</iconset>
     </property>
    </widget>
-   <widget class="QPushButton" name="btnResetarConsulta">
-    <property name="geometry">
-     <rect>
-      <x>910</x>
-      <y>100</y>
-      <width>131</width>
-      <height>23</height>
-     </rect>
-    </property>
-    <property name="cursor">
-     <cursorShape>PointingHandCursor</cursorShape>
-    </property>
-    <property name="text">
-     <string>Resetar consulta</string>
-    </property>
-    <property name="icon">
-     <iconset>
-      <normaloff>icones/reset_5578851.png</normaloff>icones/reset_5578851.png</iconset>
-    </property>
-   </widget>
   </widget>
   <widget class="QMenuBar" name="menuBar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1075</width>
-     <height>25</height>
+     <width>1055</width>
+     <height>21</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuNovo_lan_amento">
